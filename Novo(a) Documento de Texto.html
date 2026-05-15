@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manza Birthday 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:#050505;
+  font-family:'Poppins',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  color:white;
+}
+
+/* FUNDO */
+.bg{
+  position:absolute;
+  inset:0;
+  background:
+  radial-gradient(circle at top left,#6a00ff33,transparent 30%),
+  radial-gradient(circle at bottom right,#00fff233,transparent 30%),
+  #050505;
+  z-index:-2;
+}
+
+/* EFEITO ÁGUA */
+.water{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:rippleAnim 1.5s linear forwards;
+  mix-blend-mode:screen;
+  filter:blur(30px);
+}
+
+@keyframes rippleAnim{
+
+  0%{
+    width:0px;
+    height:0px;
+    opacity:0.7;
+  }
+
+  100%{
+    width:450px;
+    height:450px;
+    opacity:0;
+  }
+
+}
+
+/* CARD */
+.card{
+  position:relative;
+  z-index:10;
+  width:90%;
+  max-width:760px;
+  padding:55px;
+  border-radius:35px;
+
+  background:rgba(20,20,20,0.55);
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  box-shadow:
+  0 0 50px rgba(0,255,225,0.05),
+  0 0 120px rgba(94,23,235,0.08);
+
+  text-align:center;
+}
+
+/* TAG */
+.tag{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:999px;
+
+  background:rgba(255,255,255,0.05);
+
+  font-size:13px;
+  letter-spacing:1px;
+  margin-bottom:28px;
+  color:#d8d8d8;
+}
+
+/* TITULO */
+h1{
+  font-size:4.2rem;
+  font-weight:700;
+
+  background:linear-gradient(90deg,#ffffff,#a7fff5);
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  margin-bottom:12px;
+}
+
+/* SUB */
+.subtitle{
+  color:#9e9e9e;
+  margin-bottom:50px;
+  font-size:1rem;
+}
+
+/* COUNTDOWN */
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.time-box{
+
+  min-width:125px;
+
+  padding:28px 20px;
+
+  border-radius:28px;
+
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  transition:0.35s;
+}
+
+.time-box:hover{
+
+  transform:translateY(-6px) scale(1.03);
+
+  background:rgba(255,255,255,0.06);
+
+  box-shadow:0 0 30px rgba(0,255,225,0.08);
+}
+
+.number{
+  font-size:3rem;
+  font-weight:700;
+  color:white;
+}
+
+.label{
+  margin-top:10px;
+  color:#bdbdbd;
+  font-size:0.82rem;
+  text-transform:uppercase;
+  letter-spacing:3px;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:45px;
+  color:#6f6f6f;
+  font-size:0.92rem;
+}
+
+/* FINAL */
+.final{
+  font-size:3rem;
+  font-weight:700;
+  color:#00ffb3;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+
+  0%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.05);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+
+}
+
+/* RESPONSIVO */
+@media(max-width:700px){
+
+  h1{
+    font-size:2.7rem;
+  }
+
+  .card{
+    padding:35px 20px;
+  }
+
+  .number{
+    font-size:2.2rem;
+  }
+
+  .time-box{
+    min-width:100px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="water" id="water"></div>
+
+<div class="card">
+
+  <div class="tag">🎉 EVENTO ESPECIAL</div>
+
+  <h1>Manza Birthday</h1>
+
+  <p class="subtitle">
+    Contagem regressiva para o aniversário do Manza 🎂
+  </p>
+
+  <div class="countdown" id="countdown">
+
+    <div class="time-box">
+      <div class="number" id="days">0</div>
+      <div class="label">Dias</div>
+    </div>
+
+    <div class="time-box">
+      <div class="number" id="hours">0</div>
+      <div class="label">Horas</div>
+    </div>
+
+    <div class="time-box">
+      <div class="number" id="minutes">0</div>
+      <div class="label">Minutos</div>
+    </div>
+
+    <div class="time-box">
+      <div class="number" id="seconds">0</div>
+      <div class="label">Segundos</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    20/05/2026 • Midnight Celebration ✨
+  </div>
+
+</div>
+
+<script>
+
+// CONTAGEM
+const aniversario = new Date("2026-05-20T00:00:00").getTime();
+
+function atualizar(){
+
+  const now = new Date().getTime();
+  const distance = aniversario - now;
+
+  if(distance < 0){
+
+    document.getElementById("countdown").innerHTML = `
+      <div class="final">
+        🎉 FELIZ ANIVERSÁRIO MANZA FOFÃO SAFADO 🎂
+      </div>
+    `;
+
+    return;
+  }
+
+  const d = Math.floor(distance / (1000*60*60*24));
+  const h = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  const m = Math.floor((distance % (1000*60*60)) / (1000*60));
+  const s = Math.floor((distance % (1000*60)) / 1000);
+
+  document.getElementById("days").innerHTML = d;
+  document.getElementById("hours").innerHTML = h;
+  document.getElementById("minutes").innerHTML = m;
+  document.getElementById("seconds").innerHTML = s;
+
+}
+
+setInterval(atualizar,1000);
+atualizar();
+
+// EFEITO LIQUIDO NO FUNDO
+const water = document.getElementById("water");
+
+document.addEventListener("mousemove",(e)=>{
+
+  const ripple = document.createElement("div");
+
+  ripple.classList.add("ripple");
+
+  ripple.style.left = e.clientX + "px";
+  ripple.style.top = e.clientY + "px";
+
+  ripple.style.background = `radial-gradient(circle,
+  hsla(${Math.random()*360},100%,60%,0.65),
+  transparent 70%)`;
+
+  water.appendChild(ripple);
+
+  setTimeout(()=>{
+    ripple.remove();
+  },1500);
+
+});
+
+</script>
+
+</body>
+</html>
